@@ -10,8 +10,9 @@ opcion = st.radio(
 temperatura = st.number_input("Digite la temperatura:")
 
 if opcion == "Celsius a Fahrenheit":
-    resultado = (temperatura * 9/5) + 32
-    st.write(f"{temperatura}°C es igual a {resultado:.2f}°F")
+    resultado = round((temperatura * 9/5) + 32, 2)
+    st.write(f"{temperatura}°C es igual a {resultado}°F")
 else:
-    resultado = (temperatura - 32) * 5/9
-    st.write(f"{temperatura}°F es igual a {resultado:.2f}°C")
+    resultado = round((temperatura - 32) * 5/9, 2)
+    st.write(f"{temperatura}°F es igual a {resultado}°C")
+
