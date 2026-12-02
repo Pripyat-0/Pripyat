@@ -2,17 +2,34 @@ import streamlit as st
 
 st.title("Conversor de Temperatura")
 
-opcion = st.radio(
-    "Seleccione el tipo de conversión:",
-    ("Celsius a Fahrenheit", "Fahrenheit a Celsius")
+temp = st.number_input("Ingresa la temperatura:", value=0.0)
+
+opcion = st.selectbox(
+    "Selecciona la conversión:",
+    (
+        "Celsius a Fahrenheit",
+        "Fahrenheit a Celsius",
+        "Celsius a Kelvin",
+        "Kelvin a Celsius",
+    ),
 )
 
-temperatura = st.number_input("Digite la temperatura:")
-
 if opcion == "Celsius a Fahrenheit":
-    resultado = round((temperatura * 9/5) + 32, 2)
-    st.write(f"{temperatura}°C es igual a {resultado}°F")
-else:
-    resultado = round((temperatura - 32) * 5/9, 2)
-    st.write(f"{temperatura}°F es igual a {resultado}°C")
+  resultado = round((temp * 9 / 5) + 32, 2)
+  st.success(f"{temp} °C equivalen a {resultado} °F")
+  st.caption("Fórmula: (°C × 9/5) + 32")
 
+elif opcion == "Fahrenheit a Celsius":
+  resultado = round((temp - 32) * 5 / 9, 2)
+  st.success(f"{temp} °F equivalen a {resultado} °C")
+  st.caption("Fórmula: (°F − 32) × 5/9")
+
+elif opcion == "Celsius a Kelvin":
+  resultado = round(temp + 273.15, 2)
+  st.success(f"{temp} °C equivalen a {resultado} K")
+  st.caption("Fórmula: °C + 273.15")
+
+elif opcion == "Kelvin a Celsius":
+  resultado = round(temp - 273.15, 2)
+  st.success(f"{temp} K equivalen a {resultado} °C")
+  st.caption("Fórmula: K − 273.15")
