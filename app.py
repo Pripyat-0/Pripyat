@@ -30,4 +30,4 @@ elif opcion == "Kelvin a Celsius":
     resultado = round(temperatura - 273.15, 2)
     st.write(f"{temperatura} K son {resultado} °C")
 
-
+print("Conversor de temperatura ejecutado correctamente.")
