@@ -33,3 +33,5 @@ elif opcion == "Kelvin a Celsius":
   resultado = round(temp - 273.15, 2)
   st.success(f"{temp} K equivalen a {resultado} °C")
   st.caption("Fórmula: K − 273.15")
+
+print("Conversor de temperatura ejecutado correctamente.")
