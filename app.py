@@ -35,3 +35,5 @@ elif opcion == "Kelvin a Celsius":
   st.caption("Fórmula: K − 273.15")
 
 print("Conversor de temperatura ejecutado correctamente.")
+
+st.caption("Made with Streamlit")
